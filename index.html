@@ -1327,8 +1327,7 @@ setLang(saved);
   const SEL=['#sobre .me-left','#sobre .me-right .blk','#marcas .ttl','#cases .cs-head','#cases .fan-wrap','#cases .ads-head','#cases .ads-card',
     '#nichos .head','#nichos .folders','#fotos .wrap > div:first-child','#servicos .head','#cc .tile',
     '#feedbacks .head','#feedbacks .print','#feedbacks .pvid','#feedbacks .approved > *','#feedbacks .form-card',
-    '#investimento .inv-opt > .eyebrow2','#investimento .inv-opt > h2','#investimento .oa-step','#investimento .av-head','#investimento .ac','#investimento .av-cta',
-    '#pacotes .pk-head','#pacotes .pc1 .c','#pacotes .pk-info','#combo .cb-title','#combo .cb-kick','#combo .cb-slot','#combo .cb-card',
+    '#investimento .inv-opt > .eyebrow2','#investimento .inv-opt > h2','#investimento .oa-step',
     '#faq .faq-t','#faq .fgroup','#contato .head','#contato .contact > *'];
   const els=[...new Set(SEL.flatMap(s=>[...document.querySelectorAll(s)]))];
   const idx=new Map();
@@ -1336,7 +1335,7 @@ setLang(saved);
   document.documentElement.classList.add('rv-on');
   // revela cada bloco quando ele entra na tela (checa a posição a cada rolagem)
   let pend=els.slice(),tick=false;
-  function reveal(el){el.classList.add('in');el.addEventListener('animationend',ev=>{if(ev.target!==el)return;el.classList.remove('rv','in');el.style.removeProperty('--d')})}
+  function reveal(el){el.classList.add('in');const done=()=>{el.classList.remove('rv','in');el.style.removeProperty('--d')};el.addEventListener('animationend',ev=>{if(ev.target===el)done()});setTimeout(done,2000)}
   function check(){tick=false;const vh=innerHeight;
     pend=pend.filter(el=>{const r=el.getBoundingClientRect();if(r.top<vh*.94&&r.bottom>0){reveal(el);return false}return true});
     if(!pend.length){removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll)}}
