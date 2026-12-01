@@ -1231,7 +1231,7 @@ function closeLB(){lb.hidden=true;lbi.innerHTML=''} // esvazia para parar o víd
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.x'))closeLB()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLB()});
 // vídeos reais (Supabase Storage). Nichos: preencher a URL de cada vídeo quando for enviado; sem URL, o cartão abre só a capa.
-const SB='https://epctnbqokxdnbisernrf.supabase.co/storage/v1/object/public/depoimentos-uploads/';
+const SB='assets/v/'; // vídeos servidos pelo próprio site (antes: Supabase Storage)
 const VIDEOS={
   combo:['topo','meio','fundo'].map(n=>SB+'combo-'+n+'.mp4'),
   cases:['churrascaria','restaurante','loja-de-roupa','sorveteria-1','pousada','sorveteria-2'].map(n=>SB+'case-'+n+'.mp4'),
