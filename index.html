@@ -1150,6 +1150,10 @@ document.getElementById('folders').addEventListener('click',e=>{const b=e.target
   setTimeout(()=>{if(g.classList.contains('armed')&&!g.classList.contains('go')){const rr=g.getBoundingClientRect();if(rr.top<innerHeight&&rr.bottom>0){g.classList.add('go');setTimeout(()=>g.classList.remove('armed','go'),2000)}}},4000);
 })();
 
+// propostas e feedbacks vão para o CRM novo (UGC Mestre). text/plain evita a checagem extra do navegador
+const CRM='https://ugc-mestre-crm.vercel.app/api/temp?r=portfolio';
+const crmPost=(dados,extra)=>fetch(CRM,Object.assign({method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(dados)},extra));
+
 // 8 feedback form
 (function(){let n=5;const s=[...document.querySelectorAll('#stars button')];const paint=()=>s.forEach((b,i)=>b.classList.toggle('on',i<n));paint();
   s.forEach((b,i)=>b.addEventListener('click',()=>{n=i+1;paint()}));
@@ -1159,8 +1163,7 @@ document.getElementById('folders').addEventListener('click',e=>{const b=e.target
     const btn=fbForm.querySelector('button[type="submit"]');btn.disabled=true;
     const v=id=>document.getElementById(id).value.trim();
     try{
-      const r=await fetch('/api/depoimentos',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({responsibleName:v('fb-nome'),company:v('fb-marca'),rating:n,text:v('fb-msg')})});
+      const r=await crmPost({tipo:'feedback',responsibleName:v('fb-nome'),company:v('fb-marca'),rating:n,text:v('fb-msg')});
       if(!r.ok)throw new Error('HTTP '+r.status);
       document.getElementById('fbCard').classList.add('done');
     }catch(err){btn.disabled=false}
@@ -1169,7 +1172,7 @@ document.getElementById('folders').addEventListener('click',e=>{const b=e.target
 // 8 feedbacks aprovados no CRM aparecem no lugar do card de exemplo
 (async function(){
   try{
-    const r=await fetch('/api/depoimentos?status=aprovado');if(!r.ok)return;
+    const r=await fetch(CRM+'&publico=1');if(!r.ok)return;
     const items=await r.json();if(!Array.isArray(items)||!items.length)return;
     const box=document.querySelector('.approved');
     const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
@@ -1217,8 +1220,7 @@ document.getElementById('preferMail').addEventListener('click',()=>{const m=docu
 document.getElementById('mail').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
   const txt=`Oi Isis! Vim pelo seu portfólio.\n\nNome: ${v('m-nome')}\nMarca: ${v('m-marca')}\nInstagram: ${v('m-ig')}\nE-mail: ${v('m-email')}\nWhatsApp: ${v('m-wpp')}\nJá usou UGC: ${v('m-ugc')}\nObjetivo: ${v('m-obj')}\n\n${v('m-msg')}`;
   // salva o lead no CRM (mesma rota/origem do site antigo) e abre o WhatsApp; se a API falhar, o WhatsApp abre igual
-  fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
-    body:JSON.stringify({name:v('m-nome'),company:v('m-marca'),instagram:v('m-ig'),email:v('m-email'),whatsapp:v('m-wpp'),usage:v('m-ugc'),goal:v('m-obj'),message:v('m-msg'),submittedAt:new Date().toISOString(),page:location.pathname,source:'portfolio-ugc'})}).catch(()=>{});
+  crmPost({tipo:'proposta',name:v('m-nome'),company:v('m-marca'),instagram:v('m-ig'),email:v('m-email'),whatsapp:v('m-wpp'),usage:v('m-ugc'),goal:v('m-obj'),message:v('m-msg')},{keepalive:true}).catch(()=>{});
   const a=document.createElement('a');a.href=waHref(txt);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const old=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=T('Copiado','Copied');setTimeout(()=>b.textContent=old,1500)}catch(e){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r)}}));
 
