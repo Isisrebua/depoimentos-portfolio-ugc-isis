@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var p=location.pathname.split("/").filter(Boolean).pop()||"";if(p==="isisrebua"||location.search.indexOf("valores=0")>-1)document.documentElement.classList.add("noprice")})()</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap">
 <style>
 /* layout: uma "área de trabalho" do iOS sobre papel com grão. cada seção é um objeto nativo (janela, imessage, toggles, iphones, pastas, wallet, popup). paleta do canva da Isis, sempre clara */
 :root{
@@ -628,6 +628,24 @@ html.rv-on .rv.in{animation:rvIn .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
 .vcard .lbl b{display:block;font-size:13px;color:var(--ink)}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
 @media (max-width:560px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+/* mural da Catarina (só na pasta Pet) */
+.catarina{align-content:start}
+.cat-board{position:relative;aspect-ratio:9/16;width:100%}
+.cat-pol{position:absolute;display:block;border:0;margin:0;padding:6px 6px 14px;background:#fff;border-radius:6px;box-shadow:var(--shadow);transition:transform .2s}
+.cat-pol img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.cat-pol:hover{transform:rotate(0deg) scale(1.04);z-index:4}
+.cat-1{left:4%;top:1%;width:90%;height:65%;transform:rotate(-3deg);z-index:2}
+.cat-1 img{object-position:50% 62%}
+.cat-1::before{content:"";position:absolute;left:50%;top:-9px;width:62px;height:20px;margin-left:-31px;background:rgba(233,221,184,.85);transform:rotate(4deg)}
+.cat-2,.cat-3{bottom:1%;width:53%;height:36%;z-index:3}
+.cat-2{left:-1%;transform:rotate(-7deg)}
+.cat-2 img{object-position:50% 55%}
+.cat-3{right:-1%;transform:rotate(6deg)}
+.cat-3 img{object-position:50% 68%}
+.catarina b,.catarina span{font-family:"Caveat",cursive}
+.vitem.catarina b{font-size:28px;line-height:1;color:var(--rust);margin-top:2px}
+.vitem.catarina span{font-size:20px;font-weight:600;line-height:1.1;color:var(--ink);margin-top:-8px}
+@media (max-width:560px){.catarina{grid-column:1/-1;justify-self:center;width:min(100%,260px);margin-top:16px}}
 
 /* ===== 7 fotos ===== */
 .collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
@@ -1105,6 +1123,9 @@ function renderCases(){
   document.getElementById('fan').innerHTML=order.map((i,k)=>{const c=cases[i];return `<div class="fc${i===idx[0]?' top':''}" style="--r:${rot[k]}deg;--y:${ys[k]}px;--z:${zs[k]}"><button type="button" class="vid" data-case="${i}" aria-label="assistir ${c[0]}"><img src="${A.cases[i]}" alt=""><span class="bigplay"></span></button><span class="stamp">${vv(c)}<small>${nm(c)}</small></span></div>`}).join('');
 }
 
+// mural da Catarina na pasta Pet: a foto do sachê vem primeiro
+const catarinaCard=()=>`<div class="vitem catarina"><div class="cat-board">${[1,2,3].map(n=>`<button type="button" class="cat-pol cat-${n}" data-cat="${n}" aria-label="${T('ampliar foto da Catarina','enlarge photo of Catarina')} ${n}"><img src="assets/catarina/catarina-${n}.jpg" alt="Catarina" loading="lazy"></button>`).join('')}</div><b>Catarina,</b><span>${T('que caramela… gorda 🧡','what a chunky caramel girl 🧡')}</span></div>`;
+
 // 6 nichos
 const nichos=[
  {k:'fitness',pt:'Fitness e bem-estar',en:'Fitness & wellness',v:[['Academia','Experiência + foco no turismo'],['Garrafa de água','Tráfego pago'],['Pré-treino','Storytelling'],['Whey','Problema vs solução'],['Barrinha de proteína','Lifestyle + produto'],['Consultoria','Formato série de vídeos'],['Consultoria','Formato série de vídeos']]},
@@ -1127,7 +1148,7 @@ function renderFolders(){
 }
 function renderVids(){
   const vids=allVids().filter(v=>v.n.k===curN);
-  document.getElementById('vgrid').innerHTML=vids.map((v,i)=>`<div class="vitem" style="animation-delay:${Math.min(i,10)*35}ms"><button type="button" class="vcard" data-src="${i}" aria-label="${T('assistir','watch')} ${T(v.t,TT[v.t]||v.t)}"><img src="${v.src}" alt=""><span class="bigplay"></span></button><b>${T(v.t,TT[v.t]||v.t)}</b><span>${T(v.f,SS[v.f]||v.f)}</span></div>`).join('');
+  document.getElementById('vgrid').innerHTML=vids.map((v,i)=>`<div class="vitem" style="animation-delay:${Math.min(i,10)*35}ms"><button type="button" class="vcard" data-src="${i}" aria-label="${T('assistir','watch')} ${T(v.t,TT[v.t]||v.t)}"><img src="${v.src}" alt=""><span class="bigplay"></span></button><b>${T(v.t,TT[v.t]||v.t)}</b><span>${T(v.f,SS[v.f]||v.f)}</span></div>`).join('')+(curN==='pet'?catarinaCard():'');
   window._vids=vids;
 }
 document.getElementById('folders').addEventListener('click',e=>{const b=e.target.closest('.fold');if(!b)return;curN=b.dataset.k;renderFolders();renderVids()});
@@ -1260,6 +1281,7 @@ document.addEventListener('click',e=>{
   const v=e.target.closest('.vcard');if(v){const it=window._vids[+v.dataset.src];openLB(videoBox(it.video,it.src));return}
   const ad=e.target.closest('[data-ad]');if(ad){openLB(`<img class="photo" src="${ad.dataset.ad==='meta'?A.ads_meta:A.ads_google}" alt="" style="background:#fff">`);return}
   const pr=e.target.closest('[data-print]');if(pr){openLB(`<img class="photo" src="${pr.querySelector('img').src}" alt="" style="background:#fff">`);return}
+  const ct=e.target.closest('[data-cat]');if(ct){openLB(`<img class="photo" src="assets/catarina/catarina-${ct.dataset.cat}.jpg" alt="Catarina">`);return}
   const p=e.target.closest('[data-photo]');if(p){openLB(`<img class="photo" src="${A.gallery[+p.dataset.photo].replace('.jpg','-2x.jpg')}" alt="">`)}
 });
 
