@@ -823,7 +823,7 @@ footer{padding-block:40px 10px;font-size:12px;color:var(--ink-soft);text-align:c
 .nc-photo{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:843/1264;max-width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 94%,transparent);mask-composite:intersect;animation:nc-photo 1.2s ease both}
 .nc-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .nc-card{position:absolute;z-index:4;background:#FFFDF9;color:#2B211C;border-radius:16px;box-shadow:0 22px 40px -18px rgba(50,25,10,.5);animation:nc-pop .6s cubic-bezier(.2,1.3,.4,1) .9s both,nc-float 6s ease-in-out 1.5s infinite}
-.nc-comment{left:-30px;top:52px;width:290px;padding:14px;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:10px}
+.nc-comment{left:-30px;top:112px;width:290px;padding:14px;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:10px}
 .nc-dm{right:-6px;top:54%;width:250px;padding:12px 14px;animation-delay:1.3s,2.2s}
 .nc-av{display:block;width:40px;height:40px;flex:none;border-radius:50%;padding:2px;background:conic-gradient(#F0A04B,#C4467A,#8A4FC4,#F0A04B)}
 .nc-av img,.nc-av em{width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:2px solid #fff;object-fit:cover;display:grid;place-items:center;background:#9C400A;color:#fff;font-style:normal;font-weight:800;font-size:13px}
@@ -836,6 +836,17 @@ footer{padding-block:40px 10px;font-size:12px;color:var(--ink-soft);text-align:c
 .nc-comment>svg{color:#B6A89E;font-size:17px}
 .nc-dm small{display:block;font-size:11px;font-weight:700;color:#6B5B52;margin-bottom:7px}
 .nc-dm p{margin:0;font-size:13px;line-height:1.4;background:#EFE9E2;border-radius:16px 16px 16px 4px;padding:9px 12px}
+
+.nc-rec-box{position:absolute;z-index:4;left:44px;top:22px;pointer-events:none;animation:nc-photo .8s ease .6s both}
+.nc-rec{display:inline-flex;align-items:center;gap:7px;background:rgba(53,36,26,.82);color:#FFF6EC;border-radius:8px;padding:5px 10px;font:700 12px/1 ui-monospace,Consolas,monospace}
+.nc-rec b{width:9px;height:9px;border-radius:50%;background:#FF5A47;animation:nc-blink 1.2s steps(2,start) infinite}
+.nc-corner{display:block;width:34px;height:34px;margin-top:10px;border-top:2px solid #3A2C24;border-left:2px solid #3A2C24;animation:nc-lock 1.1s ease .6s both}
+.nc-brands{right:-6px;top:32px;width:auto;display:flex;align-items:center;gap:12px;padding:10px 12px;font-size:13px;line-height:1.25;animation-delay:.6s,1.2s}
+.nc-stack{display:flex}.nc-stack img{width:36px;height:36px;border-radius:50%;border:1px solid #E4DBD1;margin-left:-5px;background:#fff;object-fit:cover}.nc-stack img:first-child{margin-left:0}
+.nc-brands b{display:block;font-size:14px}.nc-brands span{color:#6B5B52;font-size:12px}
+.nc-brands a{background:#4FB0C3;color:#fff;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13px;text-decoration:none}
+@keyframes nc-blink{to{visibility:hidden}}
+@keyframes nc-lock{from{opacity:0;transform:translate(-18px,-18px) scale(1.5)}}
 
 #faq{background:#E3EBE8;padding-block:80px}
 .nc-faq-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
@@ -887,6 +898,9 @@ footer{padding-block:40px 10px;font-size:12px;color:var(--ink-soft);text-align:c
 .nc-comment .nc-av{width:34px;height:34px}
 .nc-comment p{font-size:12.5px;min-height:72px}
 .nc-dm{right:10px;top:664px;width:196px}
+.nc-rec-box{left:16px;top:16px}
+.nc-brands{right:10px;top:14px;gap:9px;padding:8px 10px}
+.nc-brands a{display:none}
 .nc-faq-in{grid-template-columns:1fr;gap:24px}
 }
 </style>
@@ -923,6 +937,8 @@ footer{padding-block:40px 10px;font-size:12px;color:var(--ink-soft);text-align:c
     </div>
     <div class="nc-stage">
       <div class="nc-photo"><img src="assets/capa/nova.jpg" alt="Isis Rebuá sentada num caixote de madeira, sorrindo"></div>
+      <div class="nc-rec-box" aria-hidden="true"><span class="nc-rec"><b></b>REC <span id="ncClock">00:00</span></span><span class="nc-corner"></span></div>
+      <div class="nc-card nc-brands"><div class="nc-stack"><img src="assets/brands/garnier.png" alt=""><img src="assets/brands/pantene.png" alt=""><img src="assets/brands/loreal-professionnel.png" alt=""></div><div><b data-en="+25 brands">+25 marcas</b><span data-en="served">atendidas</span></div><a href="#marcas" data-en="See">Ver</a></div>
       <div class="nc-card nc-comment"><span class="nc-av"><em>MP</em></span><div><small><b data-en="Partner brand">Marca parceira</b>feedback</small><p id="ncFb">Arrasou, muito obrigada mesmo! Era exatamente o que queríamos.</p><span class="nc-liked"><img src="assets/capa/bolinha.jpg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-9.200-9.200C1.600 7.500 3.600 4.500 6.900 4.500c2 0 3.800 1.100 5.100 3 1.300-1.900 3.100-3 5.100-3 3.300 0 5.300 3 4.100 6.300C19.500 15.400 12 20 12 20z"/></svg><span data-en="Liked by Isis">Curtido pela Isis</span></span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-9.200-9.200C1.600 7.500 3.600 4.500 6.900 4.500c2 0 3.800 1.100 5.100 3 1.300-1.900 3.100-3 5.100-3 3.300 0 5.300 3 4.100 6.300C19.500 15.400 12 20 12 20z"/></svg></div>
       <div class="nc-card nc-dm"><small data-en="Message from a brand">Mensagem de uma marca</small><p data-en="Your content was one of the best performers. How about two more videos?">Seu conteúdo foi um dos que mais performou. O que acha de fechar mais 2 vídeos?</p></div>
     </div>
@@ -1366,6 +1382,7 @@ ncId('ncAsk').onsubmit=e=>{e.preventDefault();const t=ncId('ncQ').value.trim();i
   const q=acha(t,GRUPOS.flatMap(g=>g[2]).map(q=>[q,'',q[4]]));
   ncFala(ncId('ncHelp'),t,q?ncR(q[0]):T('Essa eu prefiro responder pessoalmente. Toque no botão abaixo para me mandar no WhatsApp.','I would rather answer that one myself. Tap the button below to send it to me on WhatsApp.'),ncDuvida(t));
 };
+let ncSeg=0;setInterval(()=>{ncSeg++;ncId('ncClock').textContent=String(Math.floor(ncSeg/60)).padStart(2,'0')+':'+String(ncSeg%60).padStart(2,'0')},1000);
 // no celular o site aparece em miniatura: o balão é ampliado para dar para tocar
 function ncEscala(){
   const deitado=matchMedia('(orientation:landscape)').matches;
